@@ -1,0 +1,2 @@
+"const fs = require('fs');\n\nconst rawHtml = fs.readFileSync('Index_original.html', 'utf8');\n\n// 1. Extract Head\nconst headEndIdx = rawHtml.indexOf('</head>');\nlet headContent = rawHtml.substring(0, headEndIdx);\nconst styleStart = headContent.indexOf
+<truncated 17925 bytes>

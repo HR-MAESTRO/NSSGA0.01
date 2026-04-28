@@ -1,0 +1,160 @@
+﻿=== Appr_Appropriations_Process === (11 rows)
+Cols: Sheet purpose: Step-by-step annual appropriations process as described on the Committee website. Each row = one sequential step., __EMPTY, __EMPTY_1, __EMPTY_2, __EMPTY_3
+[
+  {
+    "Sheet purpose: Step-by-step annual appropriations process as described on the Committee website. Each row = one sequential step.": "Step_Number",
+    "__EMPTY": "Step_Name",
+    "__EMPTY_1": "Description",
+    "__EMPTY_2": "Key_Actor",
+    "__EMPTY_3": "Key_Concept"
+  },
+  {
+    "Sheet purpose: Step-by-step annual appropriations process as described on the Committee website. Each row = one sequential step.": 1,
+    "__EMPTY": "President's Budget Request",
+    "__EMPTY_1": "The Office of Management and Budget (OMB) submits the President's Budget Request, which is due the first Monday in February.",
+    "__EMPTY_2": "Office of Management and Budget (OMB) / President",
+    "__EMPTY_3": "Budget Request"
+  }
+]
+
+=== Appr_Types_of_Appropriations === (4 rows)
+Cols: Sheet purpose: The three types of appropriations measures ΓÇö regular, continuing resolutions, and supplementals. Type is the classification key., __EMPTY, __EMPTY_1, __EMPTY_2
+[
+  {
+    "Sheet purpose: The three types of appropriations measures ΓÇö regular, continuing resolutions, and supplementals. Type is the classification key.": "Type",
+    "__EMPTY": "Full_Name",
+    "__EMPTY_1": "Description",
+    "__EMPTY_2": "Typical_Timing"
+  },
+  {
+    "Sheet purpose: The three types of appropriations measures ΓÇö regular, continuing resolutions, and supplementals. Type is the classification key.": "Regular",
+    "__EMPTY": "Regular Appropriations Bills",
+    "__EMPTY_1": "12 annual spending bills covering different areas of the federal government. Each corresponds to one of the 12 subcommittees.",
+    "__EMPTY_2": "Ideally enacted before the fiscal year starts (Oct 1); in practice often later"
+  }
+]
+
+=== Appr_Mandatory_vs_Discretionary === (9 rows)
+Cols: Sheet purpose: Comparison of mandatory and discretionary spending categories. FY23 data cited from the Committee page. Historical share is inferred., __EMPTY, __EMPTY_1, __EMPTY_2, __EMPTY_3
+[
+  {
+    "Sheet purpose: Comparison of mandatory and discretionary spending categories. FY23 data cited from the Committee page. Historical share is inferred.": "Category",
+    "__EMPTY": "Definition",
+    "__EMPTY_1": "FY23_Pct_of_Federal_Spending",
+    "__EMPTY_2": "Examples",
+    "__EMPTY_3": "Controlled_By"
+  },
+  {
+    "Sheet purpose: Comparison of mandatory and discretionary spending categories. FY23 data cited from the Committee page. Historical share is inferred.": "Mandatory Spending",
+    "__EMPTY": "Predetermined spending that does not require annual appropriations; driven by eligibility rules and benefit formulas set in authorizing law",
+    "__EMPTY_1": "72%",
+    "__EMPTY_2": "Social Security, Medicare, Medicaid, interest on national debt",
+    "__EMPTY_3": "Authorizing committees (e.g., Ways & Means, Finance); not the Appropriations Committee"
+  }
+]
+
+=== Appr_Subcommittees === (13 rows)
+Cols: Sheet purpose: The 12 Appropriations subcommittees, their bill numbers (typical), short names, and jurisdictional notes. Bill numbers are standard designations and may vary by Congress., __EMPTY, __EMPTY_1, __EMPTY_2, __EMPTY_3, __EMPTY_4
+[
+  {
+    "Sheet purpose: The 12 Appropriations subcommittees, their bill numbers (typical), short names, and jurisdictional notes. Bill numbers are standard designations and may vary by Congress.": "Number",
+    "__EMPTY": "Full_Subcommittee_Name",
+    "__EMPTY_1": "Short_Name",
+    "__EMPTY_2": "Typical_Jurisdictional_Scope",
+    "__EMPTY_3": "Defense_Share_Note",
+    "__EMPTY_4": "Name_Change_Note"
+  },
+  {
+    "Sheet purpose: The 12 Appropriations subcommittees, their bill numbers (typical), short names, and jurisdictional notes. Bill numbers are standard designations and may vary by Congress.": 1,
+    "__EMPTY": "Agriculture, Rural Development, Food and Drug Administration, and Related Agencies",
+    "__EMPTY_1": "Ag-FDA",
+    "__EMPTY_2": "USDA, FDA, farm programs, rural development, food safety"
+  }
+]
+
+=== AAuthorization_vs_Appropriation === (8 rows)
+Cols: Sheet purpose: Side-by-side comparison of the two-step legislative process ΓÇö authorization then appropriation. This distinction is fundamental to how Congress funds the government., __EMPTY, __EMPTY_1, __EMPTY_2
+[
+  {
+    "Sheet purpose: Side-by-side comparison of the two-step legislative process ΓÇö authorization then appropriation. This distinction is fundamental to how Congress funds the government.": "Dimension",
+    "__EMPTY": "Authorization",
+    "__EMPTY_1": "Appropriation",
+    "__EMPTY_2": "Example"
+  },
+  {
+    "Sheet purpose: Side-by-side comparison of the two-step legislative process ΓÇö authorization then appropriation. This distinction is fundamental to how Congress funds the government.": "What it does",
+    "__EMPTY": "Establishes, continues, directs, or alters federal agencies and programs",
+    "__EMPTY_1": "Decides how much funding each authorized agency and program receives"
+  }
+]
+
+=== Appr_Key_Terminology === (23 rows)
+Cols: Sheet purpose: Glossary of key appropriations terms referenced on the Committee page and commonly used in the process. Terms marked Γÿà are directly from the source page; others are standard appropriations vocabulary added for completeness., __EMPTY, __EMPTY_1, __EMPTY_2
+[
+  {
+    "Sheet purpose: Glossary of key appropriations terms referenced on the Committee page and commonly used in the process. Terms marked Γÿà are directly from the source page; others are standard appropriations vocabulary added for completeness.": "Term",
+    "__EMPTY": "Definition",
+    "__EMPTY_1": "Context",
+    "__EMPTY_2": "Direct_From_Source"
+  },
+  {
+    "Sheet purpose: Glossary of key appropriations terms referenced on the Committee page and commonly used in the process. Terms marked Γÿà are directly from the source page; others are standard appropriations vocabulary added for completeness.": "302(a) Allocation",
+    "__EMPTY": "The topline discretionary spending level set by the Budget Committee through a budget resolution. References Section 302(a) of the Congressional Budget Act of 1974.",
+    "__EMPTY_1": "Sets the total spending ceiling for Appropriations Committee",
+    "__EMPTY_2": "Yes"
+  }
+]
+
+=== Appr_Timeline === (17 rows)
+Cols: Sheet purpose: Idealized annual appropriations calendar, plus notable dates and projections. Status allowed values: Annual Recurring | Historical | Projected. Dates are approximate ΓÇö actual timing varies by Congress and year., __EMPTY, __EMPTY_1, __EMPTY_2, __EMPTY_3
+[
+  {
+    "Sheet purpose: Idealized annual appropriations calendar, plus notable dates and projections. Status allowed values: Annual Recurring | Historical | Projected. Dates are approximate ΓÇö actual timing varies by Congress and year.": "Date (YYYY-MM-DD)",
+    "__EMPTY": "Event",
+    "__EMPTY_1": "Description",
+    "__EMPTY_2": "Category",
+    "__EMPTY_3": "Status"
+  },
+  {
+    "Sheet purpose: Idealized annual appropriations calendar, plus notable dates and projections. Status allowed values: Annual Recurring | Historical | Projected. Dates are approximate ΓÇö actual timing varies by Congress and year.": "YYYY-02-01",
+    "__EMPTY": "President's Budget Request Due",
+    "__EMPTY_1": "OMB submits the President's Budget Request (due first Monday in February)",
+    "__EMPTY_2": "Budget Request",
+    "__EMPTY_3": "Annual Recurring"
+  }
+]
+
+=== Appr_Fiscal_Landscape === (9 rows)
+Cols: Sheet purpose: Key fiscal facts and trends highlighted on the Committee page regarding mandatory vs. discretionary spending and the national debt., __EMPTY, __EMPTY_1, __EMPTY_2
+[
+  {
+    "Sheet purpose: Key fiscal facts and trends highlighted on the Committee page regarding mandatory vs. discretionary spending and the national debt.": "Fact_Category",
+    "__EMPTY": "Statement",
+    "__EMPTY_1": "Data_Point",
+    "__EMPTY_2": "Source_Context"
+  },
+  {
+    "Sheet purpose: Key fiscal facts and trends highlighted on the Committee page regarding mandatory vs. discretionary spending and the national debt.": "FY23 Mandatory Share",
+    "__EMPTY": "Mandatory spending accounted for 72% of federal spending in FY23",
+    "__EMPTY_1": "72%",
+    "__EMPTY_2": "Committee page ΓÇö Mandatory vs. Discretionary section"
+  }
+]
+
+=== Appr_Committee_Links === (22 rows)
+Cols: Sheet purpose: Key URLs from the Appropriations Committee website ΓÇö useful for navigating to subcommittee pages, schedules, enacted legislation, etc., __EMPTY, __EMPTY_1, __EMPTY_2
+[
+  {
+    "Sheet purpose: Key URLs from the Appropriations Committee website ΓÇö useful for navigating to subcommittee pages, schedules, enacted legislation, etc.": "Resource",
+    "__EMPTY": "URL",
+    "__EMPTY_1": "Category",
+    "__EMPTY_2": "Notes"
+  },
+  {
+    "Sheet purpose: Key URLs from the Appropriations Committee website ΓÇö useful for navigating to subcommittee pages, schedules, enacted legislation, etc.": "Appropriations 101 (source page)",
+    "__EMPTY": "https://appropriations.house.gov/about/appropriations-committee-authority-process-and-impact",
+    "__EMPTY_1": "About",
+    "__EMPTY_2": "This dashboard's source"
+  }
+]
+

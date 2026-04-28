@@ -1,0 +1,350 @@
+<script>
+    /**
+     * Global State & Config
+     */
+    const STATE = {
+        currentTab: 'StateTab',
+        selectedState: 'Alabama',
+        selectedMetric: 'Production',
+        rankingMetric: 'Production',
+        loaded: {}
+    };
+
+    /**
+     * ENVIRONMENT BRIDGE
+     * Allows standardized calls whether in Google Apps Script or Local Dev
+     */
+    const ENV = {
+        isGas: typeof google !== 'undefined' && google.script && google.script.run,
+
+        // Generic runner
+        run: function (funcName, ...args) {
+            if (this.isGas) {
+                return new Promise((resolve, reject) => {
+                    google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(reject)
+                    [funcName](...args);
+                });
+            } else {
+                // Local Mock
+                console.log(`[MOCK] Calling ${funcName} with:`, args);
+                return fetch(`/api/${funcName}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ args })
+                }).then(res => res.json());
+            }
+        }
+    };
+
+    /**
+     * Initialization
+     */
+    window.addEventListener('DOMContentLoaded', async () => {
+        // Load Charts Library
+        try {
+            if (typeof google !== 'undefined' && google.charts) {
+                google.charts.load('current', { packages: ['corechart', 'geochart'] });
+                google.charts.setOnLoadCallback(initDashboard);
+            } else {
+                // Fallback for local if no internet or library block
+                console.warn("Google Charts not loaded yet.");
+                setTimeout(initDashboard, 100);
+            }
+        } catch (e) { console.error(e); }
+    });
+
+    async function initDashboard() {
+        console.log("Dashboard Initializing...");
+
+        // Populate State Dropdown
+        await loadStates();
+
+        // Setup Tabs
+        setupTabs();
+
+        // Initial Data Load for default selection
+        updateStateDashboard();
+    }
+
+    function setupTabs() {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetId = btn.getAttribute('data-target');
+                switchTab(targetId);
+            });
+        });
+    }
+
+    function switchTab(tabId) {
+        // UI
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelector(`button[data-target="${tabId}"]`).classList.add('active');
+
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        document.getElementById(tabId).classList.remove('hidden');
+
+        STATE.currentTab = tabId;
+
+        // Load Data if needed (Lazy Load)
+        if (!STATE.loaded[tabId]) {
+            loadTabContent(tabId);
+        }
+    }
+
+    async function loadTabContent(tabId) {
+        showGlobalLoading(true);
+        try {
+            if (tabId === 'NationalTab') await initNationalTab();
+            if (tabId === 'ProducersTab') await initProducersTab();
+            if (tabId === 'ImportsTab') await initImportsTab();
+            STATE.loaded[tabId] = true;
+        } catch (e) { console.error('Tab load error:', e); }
+        showGlobalLoading(false);
+    }
+
+    /**
+     * Core Logic - State Tab
+     */
+    async function loadStates() {
+        try {
+            const states = await ENV.run('getStates');
+            const sel = document.getElementById('stateSelect');
+            if (sel) {
+                sel.innerHTML = states.map(s => `<option value="${s}">${s}</option>`).join('');
+                sel.value = STATE.selectedState;
+            }
+        } catch (e) { console.error("Failed to load states", e); }
+    }
+
+    async function updateStateDashboard() {
+        const state = document.getElementById('stateSelect').value;
+        const metric = document.getElementById('metricSelect').value;
+
+        STATE.selectedState = state;
+        STATE.selectedMetric = metric;
+
+        const title = document.getElementById('stateTitle');
+        if (title) title.textContent = `${state} Overview`;
+
+        // Parallel Load
+        await loadStateChart(state, metric);
+    }
+
+    async function loadStateChart(state, metric) {
+        showCardLoading('chartSection', true);
+        try {
+            const data = await ENV.run('getDataForStateAndMetric', state, metric);
+            const gdp = await ENV.run('getStateGDP', state);
+            drawComboChart(data, metric, gdp);
+        } catch (e) { console.error('State chart error:', e); }
+        showCardLoading('chartSection', false);
+    }
+
+    /**
+     * Rendering Helpers (Google Charts wrapper)
+     */
+    function drawComboChart(dataArray, metric, gdpData) {
+        const container = document.getElementById('main_chart_div');
+        if (!container) { console.error('Chart container not found'); return; }
+        if (!google || !google.visualization) { console.error('Google Charts not loaded'); return; }
+
+        const data = new google.visualization.DataTable();
+        data.addColumn('string', 'Year');
+        data.addColumn('number', 'Sand & Gravel');
+        data.addColumn('number', 'Crushed Stone');
+        data.addColumn('number', 'GDP (B$)');
+
+        // Use a Map for easier aggregation
+        const years = new Set();
+        const map = {}; // year -> { sand, stone }
+
+        dataArray.forEach(r => {
+            years.add(r.year);
+            if (!map[r.year]) map[r.year] = { sand: 0, stone: 0 };
+            const k = (r.commodity || '').toLowerCase();
+            if (k.includes('sand')) map[r.year].sand = r.value;
+            else if (k.includes('stone')) map[r.year].stone = r.value;
+        });
+
+        const gdpMap = {};
+        if (gdpData && Array.isArray(gdpData)) {
+            gdpData.forEach(g => gdpMap[g.Year] = g.Billions_USD);
+        }
+
+        const rows = Array.from(years).sort((a, b) => a - b).map(y => {
+            return [String(y), map[y].sand, map[y].stone, gdpMap[y] || null];
+        });
+
+        data.addRows(rows);
+
+        const options = {
+            seriesType: 'bars',
+            series: { 2: { type: 'line', targetAxisIndex: 1, color: '#2E7D32' } },
+            colors: ['#2563eb', '#ef4444'],
+            vAxes: {
+                0: { title: metric },
+                1: { title: 'GDP ($B)', textStyle: { color: '#2E7D32' } }
+            },
+            chartArea: { left: 60, right: 60, top: 30, bottom: 50, width: '85%', height: '75%' },
+            legend: { position: 'bottom' },
+            theme: 'material'
+        };
+
+        const chart = new google.visualization.ComboChart(container);
+        chart.draw(data, options);
+    }
+
+    // --- NATIONAL TAB LOGIC ---
+    async function initNationalTab() {
+        try {
+            // 1. National Series
+            const series = await ENV.run('getNationalSeries', 'Production');
+            const usGdp = await ENV.run('getUSGDP');
+            drawComboChartNational('national_chart_div', series, usGdp);
+
+            // 2. Market Sectors
+            const sectors = await ENV.run('getMarketSectors');
+            drawDonut('market_sector_div', sectors);
+
+            // 3. Downstream
+            const downstream = await ENV.run('getDownstreamData');
+            drawDualLine('downstream_div', downstream);
+        } catch (e) { console.error('National tab error:', e); }
+    }
+
+    function drawComboChartNational(elementId, seriesData, gdpData) {
+        const el = document.getElementById(elementId);
+        if (!el || !google.visualization) return;
+
+        const dt = new google.visualization.DataTable();
+        dt.addColumn('string', 'Year');
+        dt.addColumn('number', 'Sand & Gravel');
+        dt.addColumn('number', 'Crushed Stone');
+        dt.addColumn('number', 'US GDP ($B)');
+
+        const map = {};
+        seriesData.forEach(r => {
+            if (!map[r.year]) map[r.year] = { s: 0, c: 0 };
+            if (r.commodity.toLowerCase().includes('sand')) map[r.year].s = r.value;
+            else map[r.year].c = r.value;
+        });
+
+        const gdpMap = {};
+        gdpData.forEach(g => gdpMap[g.year] = g.gdp);
+
+        const rows = Object.keys(map).sort((a, b) => a - b).map(y => [String(y), map[y].s, map[y].c, gdpMap[y] || null]);
+        dt.addRows(rows);
+
+        new google.visualization.ComboChart(el).draw(dt, {
+            seriesType: 'bars',
+            series: { 2: { type: 'line', targetAxisIndex: 1, color: '#166534' } },
+            colors: ['#2563eb', '#dc2626'],
+            vAxes: { 0: { title: 'Production (M Tons)' }, 1: { title: 'GDP ($B)', textStyle: { color: '#166534' } } },
+            legend: { position: 'bottom' },
+            chartArea: { width: '85%', height: '75%' }
+        });
+    }
+
+    function drawDonut(id, data) {
+        const el = document.getElementById(id);
+        if (!el || !google.visualization) return;
+        const dt = new google.visualization.DataTable();
+        dt.addColumn('string', 'Sector');
+        dt.addColumn('number', 'Share');
+        dt.addRows(data.map(d => [d.sector, d.share]));
+        new google.visualization.PieChart(el).draw(dt, { pieHole: 0.4, chartArea: { width: '90%', height: '90%' } });
+    }
+
+    function drawDualLine(id, data) {
+        const el = document.getElementById(id);
+        if (!el || !google.visualization) return;
+        const dt = new google.visualization.DataTable();
+        dt.addColumn('string', 'Year');
+        dt.addColumn('number', 'Asphalt (M Tons)');
+        dt.addColumn('number', 'Concrete (M yd³)');
+        dt.addRows(data.map(d => [String(d.year), d.asphalt_tons, d.concrete_yd3]));
+        new google.visualization.LineChart(el).draw(dt, { curveType: 'function', legend: { position: 'bottom' }, chartArea: { width: '85%', height: '75%' } });
+    }
+
+    // --- PRODUCERS TAB ---
+    async function initProducersTab() {
+        try {
+            const producers = await ENV.run('getAllProducers');
+            // For now, simpler table render
+            const tbl = document.getElementById('producers_list');
+            if (tbl) {
+                tbl.innerHTML = producers.map(p => `
+                <div class="p-2 border-b" style="padding:8px; border-bottom:1px solid #e2e8f0;">
+                    <strong>${p.company || p.business}</strong> - ${p.product}<br>
+                    <span class="text-sm text-muted" style="font-size:0.875rem; color:#64748b;">${p.address}</span>
+                </div>
+              `).join('');
+            }
+
+            // Init Map (Leaflet)
+            const mapEl = document.getElementById('producers_map');
+            if (mapEl && typeof L !== 'undefined') {
+                mapEl.innerHTML = ''; // Clear
+                const map = L.map('producers_map').setView([39.8, -98.6], 4);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                producers.forEach(p => {
+                    if (p.lat && p.lng) L.marker([p.lat, p.lng]).addTo(map).bindPopup(`<b>${p.business}</b>`);
+                });
+            }
+        } catch (e) { console.error('Producers tab error:', e); }
+    }
+
+    // --- IMPORTS TAB ---
+    async function initImportsTab() {
+        try {
+            const data = await ENV.run('getImportsData');
+            const el = document.getElementById('imports_chart_div');
+            if (!el || !google.visualization) return;
+
+            const dt = new google.visualization.DataTable();
+            dt.addColumn('string', 'Year');
+            dt.addColumn('number', 'Quantity (M Tons)');
+            dt.addColumn('number', 'Total Value ($M)');
+
+            data.forEach(r => dt.addRow([String(r.Year), r.Quantity, r['Total Value']]));
+
+            new google.visualization.AreaChart(el).draw(dt, {
+                isStacked: false,
+                legend: { position: 'bottom' },
+                chartArea: { width: '85%', height: '75%' }
+            });
+        } catch (e) { console.error('Imports tab error:', e); }
+    }
+
+    /**
+     * UI Utilities
+     */
+    function showGlobalLoading(show) {
+        const el = document.getElementById('globalLoader');
+        if (el) el.classList.toggle('hidden', !show);
+    }
+
+    function showCardLoading(id, show) {
+        const parent = document.getElementById(id);
+        if (!parent) return;
+        let loader = parent.querySelector('.overlay-loading');
+        if (show) {
+            if (!loader) {
+                loader = document.createElement('div');
+                loader.className = 'overlay-loading';
+                loader.innerHTML = '<div class="loader"></div>';
+                parent.appendChild(loader);
+                parent.style.position = 'relative';
+            }
+            loader.classList.remove('hidden');
+        } else {
+            if (loader) loader.classList.add('hidden');
+        }
+    }
+
+    // --- Exposed Handlers for HTML ---
+    window.updateStateDashboard = updateStateDashboard;
+
+</script>

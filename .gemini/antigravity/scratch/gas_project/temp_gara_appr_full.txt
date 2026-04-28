@@ -1,0 +1,682 @@
+﻿{
+  "Appr_Appropriations_Process": [
+    {
+      "Step_Number": 1,
+      "Step_Name": "President's Budget Request",
+      "Description": "The Office of Management and Budget (OMB) submits the President's Budget Request, which is due the first Monday in February.",
+      "Key_Actor": "Office of Management and Budget (OMB) / President",
+      "Key_Concept": "Budget Request"
+    },
+    {
+      "Step_Number": 2,
+      "Step_Name": "Budget & Oversight Hearings",
+      "Description": "Members of Congress review the Administration's request. Appropriators hold Budget and Oversight Hearings where agency leaders defend their funding needs. Congressional representatives and public stakeholders can also testify on their requests.",
+      "Key_Actor": "Appropriations Committee / Agency leaders",
+      "Key_Concept": "Hearings"
+    },
+    {
+      "Step_Number": 3,
+      "Step_Name": "Member Funding Requests",
+      "Description": "Members of Congress submit funding requests for their districts, which must follow released guidance and standards.",
+      "Key_Actor": "All Members of Congress",
+      "Key_Concept": "Member Requests (formerly CPF / earmarks)"
+    },
+    {
+      "Step_Number": 4,
+      "Step_Name": "Budget Resolution & 302(a) Allocation",
+      "Description": "The Budget Committee, through a budget resolution, sets the topline funding level for discretionary spending. This is known as the 302(a) allocation, per Section 302(a) of the Congressional Budget Act of 1974.",
+      "Key_Actor": "Budget Committee",
+      "Key_Concept": "302(a) allocation"
+    },
+    {
+      "Step_Number": 5,
+      "Step_Name": "302(b) Subcommittee Allocations",
+      "Description": "The Appropriations Committee divides the 302(a) allocation into 12 subcommittee allocations, known as 302(b) allocations.",
+      "Key_Actor": "Appropriations Committee (full committee)",
+      "Key_Concept": "302(b) allocations"
+    },
+    {
+      "Step_Number": 6,
+      "Step_Name": "Subcommittee Bill Drafting",
+      "Description": "Subcommittee leaders draft bills within their 302(b) allocation, allocating resources for the agencies and programs under their jurisdiction.",
+      "Key_Actor": "Subcommittee Chairs / Ranking Members",
+      "Key_Concept": "Bill text / report language"
+    },
+    {
+      "Step_Number": 7,
+      "Step_Name": "Subcommittee & Full Committee Markups",
+      "Description": "Each bill is brought before its subcommittee and then the full committee to be debated and refined through an amendment process. These proceedings are known as markups.",
+      "Key_Actor": "Committee members",
+      "Key_Concept": "Markup / amendment process"
+    },
+    {
+      "Step_Number": 8,
+      "Step_Name": "Floor Debate & Vote",
+      "Description": "The bills are brought to the respective chamber floor to be debated, amended, and voted on by the full body.",
+      "Key_Actor": "Full House / Full Senate",
+      "Key_Concept": "Floor action"
+    },
+    {
+      "Step_Number": 9,
+      "Step_Name": "Conference / Reconciliation",
+      "Description": "Differences between House and Senate versions are reconciled in a conference process, whether formal or informal.",
+      "Key_Actor": "HouseΓÇôSenate conferees / leadership",
+      "Key_Concept": "Conference report / negotiation"
+    },
+    {
+      "Step_Number": 10,
+      "Step_Name": "Final Vote & Presidential Signature",
+      "Description": "Final bills return to the floor of each chamber for a final vote before going to the President for signature.",
+      "Key_Actor": "Both chambers / President",
+      "Key_Concept": "Enrollment / enactment"
+    }
+  ],
+  "Appr_Types_of_Appropriations": [
+    {
+      "Type": "Regular",
+      "Full_Name": "Regular Appropriations Bills",
+      "Description": "12 annual spending bills covering different areas of the federal government. Each corresponds to one of the 12 subcommittees.",
+      "Typical_Timing": "Ideally enacted before the fiscal year starts (Oct 1); in practice often later"
+    },
+    {
+      "Type": "CR",
+      "Full_Name": "Continuing Resolution",
+      "Description": "Temporary funding measure that bridges the gap from one fiscal year to the next until regular appropriations measures are enacted. Typically extends prior-year funding levels.",
+      "Typical_Timing": "When regular bills are not enacted by Oct 1; can last days, weeks, or months"
+    },
+    {
+      "Type": "Supplemental",
+      "Full_Name": "Supplemental Appropriations",
+      "Description": "Additional funding to address unexpected needs or shortfalls during the fiscal year, typically due to emergencies (e.g., natural disasters, military operations).",
+      "Typical_Timing": "As needed ΓÇö no fixed schedule"
+    }
+  ],
+  "Appr_Mandatory_vs_Discretionary": [
+    {
+      "Category": "Mandatory Spending",
+      "Definition": "Predetermined spending that does not require annual appropriations; driven by eligibility rules and benefit formulas set in authorizing law",
+      "FY23_Pct_of_Federal_Spending": "72%",
+      "Examples": "Social Security, Medicare, Medicaid, interest on national debt",
+      "Controlled_By": "Authorizing committees (e.g., Ways & Means, Finance); not the Appropriations Committee"
+    },
+    {
+      "Category": "Discretionary Spending",
+      "Definition": "Resources overseen by the Appropriations Committee that fund a wide range of government activities; requires annual appropriations action",
+      "FY23_Pct_of_Federal_Spending": "23%",
+      "Examples": "Defense, education, transportation, law enforcement, scientific research, environmental protection",
+      "Controlled_By": "Appropriations Committee (through 12 annual bills)"
+    },
+    {
+      "Category": "Other / Residual",
+      "Definition": "Remaining portion (net interest, offsetting receipts, etc.)",
+      "FY23_Pct_of_Federal_Spending": "~5%",
+      "Examples": "Net interest on the national debt, offsetting receipts",
+      "Controlled_By": "Various / Treasury"
+    },
+    {
+      "Category": "Historical Trend"
+    },
+    {
+      "Category": "Era",
+      "Definition": "Discretionary_Share_Approx",
+      "FY23_Pct_of_Federal_Spending": "Mandatory_Share_Approx",
+      "Examples": "Notes",
+      "Controlled_By": "Source"
+    },
+    {
+      "Category": "1981 (Rep. Hal Rogers' start)",
+      "Definition": "~46%",
+      "FY23_Pct_of_Federal_Spending": "~54%",
+      "Examples": "Discretionary was nearly half of federal spending",
+      "Controlled_By": "Committee page ΓÇö stated discretionary is now nearly half of 1981 level"
+    },
+    {
+      "Category": "FY2023",
+      "Definition": "23%",
+      "FY23_Pct_of_Federal_Spending": "72%",
+      "Examples": "Mandatory spending growth has significantly reduced discretionary proportion",
+      "Controlled_By": "Committee page ΓÇö FY23 figures"
+    },
+    {
+      "Category": "Projected 2051",
+      "Definition": "N/A",
+      "FY23_Pct_of_Federal_Spending": "N/A",
+      "Examples": "Interest payments on national debt projected to surpass defense spending",
+      "Controlled_By": "Committee page projection"
+    }
+  ],
+  "Appr_Subcommittees": [
+    {
+      "Number": 1,
+      "Full_Subcommittee_Name": "Agriculture, Rural Development, Food and Drug Administration, and Related Agencies",
+      "Short_Name": "Ag-FDA",
+      "Typical_Jurisdictional_Scope": "USDA, FDA, farm programs, rural development, food safety"
+    },
+    {
+      "Number": 2,
+      "Full_Subcommittee_Name": "Commerce, Justice, Science, and Related Agencies",
+      "Short_Name": "CJS",
+      "Typical_Jurisdictional_Scope": "DOJ, DOC, NASA, NSF, NOAA, federal law enforcement"
+    },
+    {
+      "Number": 3,
+      "Full_Subcommittee_Name": "Defense",
+      "Short_Name": "Defense",
+      "Typical_Jurisdictional_Scope": "Department of Defense (military personnel, operations, procurement, R&D)",
+      "Defense_Share_Note": "Manages ~50% of total discretionary budget"
+    },
+    {
+      "Number": 4,
+      "Full_Subcommittee_Name": "Energy and Water Development and Related Agencies",
+      "Short_Name": "E&W",
+      "Typical_Jurisdictional_Scope": "DOE, Army Corps of Engineers, Bureau of Reclamation, nuclear energy/weapons"
+    },
+    {
+      "Number": 5,
+      "Full_Subcommittee_Name": "Financial Services and General Government",
+      "Short_Name": "FSGG",
+      "Typical_Jurisdictional_Scope": "Treasury, IRS, Judiciary, GSA, SBA, Executive Office of the President, FTC, SEC"
+    },
+    {
+      "Number": 6,
+      "Full_Subcommittee_Name": "Homeland Security",
+      "Short_Name": "DHS",
+      "Typical_Jurisdictional_Scope": "Department of Homeland Security (CBP, ICE, TSA, FEMA, Coast Guard, Secret Service)"
+    },
+    {
+      "Number": 7,
+      "Full_Subcommittee_Name": "Interior, Environment, and Related Agencies",
+      "Short_Name": "Interior-EPA",
+      "Typical_Jurisdictional_Scope": "DOI, EPA, Forest Service, Smithsonian, Indian Health Service"
+    },
+    {
+      "Number": 8,
+      "Full_Subcommittee_Name": "Labor, Health and Human Services, Education, and Related Agencies",
+      "Short_Name": "LHHS",
+      "Typical_Jurisdictional_Scope": "DOL, HHS (NIH, CDC), Dept. of Education, SSA (admin)"
+    },
+    {
+      "Number": 9,
+      "Full_Subcommittee_Name": "Legislative Branch",
+      "Short_Name": "LegBranch",
+      "Typical_Jurisdictional_Scope": "Congress (House & Senate operations), Library of Congress, GAO, CBO, Capitol Police"
+    },
+    {
+      "Number": 10,
+      "Full_Subcommittee_Name": "Military Construction, Veterans Affairs, and Related Agencies",
+      "Short_Name": "MilCon-VA",
+      "Typical_Jurisdictional_Scope": "Military construction, family housing, VA (medical care, benefits admin), related agencies"
+    },
+    {
+      "Number": 11,
+      "Full_Subcommittee_Name": "National Security, Department of State, and Related Programs",
+      "Short_Name": "NSRP",
+      "Typical_Jurisdictional_Scope": "Dept. of State, USAID, international security assistance, broadcasting, peacekeeping",
+      "Defense_Share_Note": "Renamed from 'State and Foreign Operations (SFOPS)' starting 119th Congress"
+    },
+    {
+      "Number": 12,
+      "Full_Subcommittee_Name": "Transportation, Housing and Urban Development, and Related Agencies",
+      "Short_Name": "THUD",
+      "Typical_Jurisdictional_Scope": "DOT, HUD, federal housing programs, transit, highways, aviation (FAA)"
+    }
+  ],
+  "AAuthorization_vs_Appropriation": [
+    {
+      "Dimension": "What it does",
+      "Authorization": "Establishes, continues, directs, or alters federal agencies and programs",
+      "Appropriation": "Decides how much funding each authorized agency and program receives"
+    },
+    {
+      "Dimension": "Who does it",
+      "Authorization": "Other Congressional committees (e.g., Armed Services, Energy & Commerce, Judiciary)",
+      "Appropriation": "Appropriations Committee (12 subcommittees)"
+    },
+    {
+      "Dimension": "Legal effect",
+      "Authorization": "Creates the legal basis / permission for a program or agency to exist and operate",
+      "Appropriation": "Provides the actual money; determines which programs can operate and to what extent"
+    },
+    {
+      "Dimension": "Frequency",
+      "Authorization": "Varies ΓÇö can be multi-year or permanent; reauthorizations may be required",
+      "Appropriation": "Annual ΓÇö 12 bills each fiscal year"
+    },
+    {
+      "Dimension": "Example ΓÇö Step 1",
+      "Authorization": "Armed Services Committee authorizes the Navy to create a program within the Information Operations Command",
+      "Appropriation": "Authorization bill"
+    },
+    {
+      "Dimension": "Example ΓÇö Step 2",
+      "Authorization": "Appropriations Committee decides if and how much to allocate to the recently authorized Navy program",
+      "Appropriation": "Appropriations bill"
+    },
+    {
+      "Dimension": "Key distinction",
+      "Authorization": "A program can be authorized but not funded (authorized but unfunded = cannot spend money)",
+      "Appropriation": "Appropriations can fund programs even with expired authorizations (common practice, though procedurally challenged)"
+    }
+  ],
+  "Appr_Key_Terminology": [
+    {
+      "Term": "302(a) Allocation",
+      "Definition": "The topline discretionary spending level set by the Budget Committee through a budget resolution. References Section 302(a) of the Congressional Budget Act of 1974.",
+      "Context": "Sets the total spending ceiling for Appropriations Committee",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "302(b) Allocations",
+      "Definition": "The division of the 302(a) topline into 12 subcommittee allocations by the Appropriations Committee. Each subcommittee must draft its bill within its 302(b) allocation.",
+      "Context": "Constrains each subcommittee's spending total",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Markup",
+      "Definition": "The formal proceeding where committee members debate and amend an appropriations bill. Occurs at both subcommittee and full committee levels.",
+      "Context": "Bills are refined through amendment process during markups",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Continuing Resolution (CR)",
+      "Definition": "A temporary funding measure that extends government funding (usually at prior-year levels) until regular appropriations bills are enacted.",
+      "Context": "Bridges fiscal year gaps when bills are late",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Supplemental Appropriations",
+      "Definition": "Additional funding enacted during a fiscal year to address unexpected needs or shortfalls, typically emergencies.",
+      "Context": "Disaster relief, military operations",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Regular Appropriations",
+      "Definition": "The 12 annual spending bills that fund different areas of the federal government.",
+      "Context": "The core product of the Appropriations Committee",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Budget Request",
+      "Definition": "The President's annual budget proposal submitted by OMB, due the first Monday in February.",
+      "Context": "Starting point for the annual appropriations cycle",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Budget Resolution",
+      "Definition": "A concurrent resolution adopted by Congress that sets the framework for federal spending, revenue, and deficits. Not signed by the President.",
+      "Context": "Establishes the 302(a) topline",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Discretionary Spending",
+      "Definition": "Federal spending that requires annual appropriations action by Congress; overseen by the Appropriations Committee.",
+      "Context": "23% of FY23 federal spending",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Mandatory Spending",
+      "Definition": "Federal spending determined by eligibility rules and benefit formulas in authorizing law; does not require annual appropriations.",
+      "Context": "72% of FY23 federal spending (Social Security, Medicare, etc.)",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Conference",
+      "Definition": "The process of reconciling differences between House and Senate versions of appropriations bills; may be formal (conference committee) or informal (negotiations between chambers).",
+      "Context": "Produces the final bill sent to the President",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Authorization",
+      "Definition": "Legislation that establishes, continues, directs, or alters federal programs and agencies.",
+      "Context": "Precedes appropriations; done by authorizing committees",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Fiscal Year (FY)",
+      "Definition": "The federal government's accounting year, running from October 1 through September 30. FY2026 begins October 1, 2025.",
+      "Context": "All appropriations bills are organized by fiscal year",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Omnibus",
+      "Definition": "A single large bill that combines multiple (sometimes all 12) appropriations bills into one legislative vehicle.",
+      "Context": "Common when individual bills are not enacted on time",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Minibus",
+      "Definition": "A package combining several (but not all 12) appropriations bills into a single legislative vehicle.",
+      "Context": "Middle ground between individual bills and omnibus",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Rider",
+      "Definition": "A policy provision attached to an appropriations bill that may or may not be directly related to spending.",
+      "Context": "Controversial riders can delay or block bill passage",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Report Language",
+      "Definition": "Non-binding directives and explanations included in the committee report accompanying an appropriations bill. Agencies are expected (but not legally required) to follow them.",
+      "Context": "Guides agency spending priorities beyond bill text",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Rescission",
+      "Definition": "The cancellation or withdrawal of previously appropriated budget authority before it is spent.",
+      "Context": "Used to claw back unspent funds",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Sequestration",
+      "Definition": "Automatic, across-the-board spending cuts triggered when spending exceeds statutory caps or when budget enforcement rules are violated.",
+      "Context": "Established by Gramm-Rudman-Hollings (1985); modified by BCA 2011",
+      "Direct_From_Source": "No ΓÇö standard term"
+    },
+    {
+      "Term": "Earmark / Community Project Funding (CPF)",
+      "Definition": "Congressionally directed spending for specific projects in Members' districts or states. Currently known as Community Project Funding.",
+      "Context": "Members submit requests per released guidance and standards",
+      "Direct_From_Source": "Partially ΓÇö page references 'funding requests for their districts'"
+    },
+    {
+      "Term": "OMB",
+      "Definition": "Office of Management and Budget ΓÇö the executive branch office that prepares the President's Budget Request and oversees federal agency spending.",
+      "Context": "Submits the Budget Request each February",
+      "Direct_From_Source": "Yes"
+    },
+    {
+      "Term": "Congressional Budget Act of 1974",
+      "Definition": "The law that established the modern congressional budget process, including the Budget Committees, CBO, and the 302(a)/302(b) allocation framework.",
+      "Context": "Foundation for the 302(a) and 302(b) allocation system referenced on the page",
+      "Direct_From_Source": "Yes ΓÇö referenced via '302(a) ΓÇª Section 302(a) of the Congressional Budget Act of 1974'"
+    }
+  ],
+  "Appr_Timeline": [
+    {
+      "Date (YYYY-MM-DD)": "YYYY-02-01",
+      "Event": "President's Budget Request Due",
+      "Description": "OMB submits the President's Budget Request (due first Monday in February)",
+      "Category": "Budget Request",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-02-15",
+      "Event": "Budget & Oversight Hearings Begin",
+      "Description": "Appropriations subcommittees begin hearings with agency heads to defend funding needs (timing approximate)",
+      "Category": "Hearings",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-03-01",
+      "Event": "Member Request Window Opens",
+      "Description": "Members of Congress begin submitting funding requests for their districts per released guidance",
+      "Category": "Member Requests",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-04-15",
+      "Event": "Budget Resolution Target Date",
+      "Description": "Budget Committee's target date for adopting a budget resolution (per Congressional Budget Act of 1974)",
+      "Category": "Budget Resolution",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-05-01",
+      "Event": "302(a) Allocation Set",
+      "Description": "Once budget resolution is adopted, the topline discretionary spending level is established (timing approximate)",
+      "Category": "302(a) Allocation",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-05-15",
+      "Event": "302(b) Suballocations Set",
+      "Description": "Appropriations Committee divides 302(a) into 12 subcommittee allocations (timing approximate)",
+      "Category": "302(b) Allocations",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-06-01",
+      "Event": "Subcommittee Markups Begin",
+      "Description": "Subcommittees begin marking up their individual spending bills",
+      "Category": "Markup",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-06-15",
+      "Event": "Full Committee Markups",
+      "Description": "Full Appropriations Committee marks up bills passed out of subcommittees",
+      "Category": "Markup",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-07-01",
+      "Event": "House Floor Action Target",
+      "Description": "House aims to pass individual appropriations bills before August recess (target, often missed)",
+      "Category": "Floor Vote",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-09-30",
+      "Event": "Fiscal Year Ends",
+      "Description": "Current fiscal year ends at midnight; new FY begins Oct 1. If bills are not enacted, a CR or shutdown occurs.",
+      "Category": "Deadline",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "YYYY-10-01",
+      "Event": "New Fiscal Year Begins",
+      "Description": "Federal fiscal year starts. All 12 regular appropriations bills should be enacted by this date (rarely achieved).",
+      "Category": "Fiscal Year Start",
+      "Status": "Annual Recurring"
+    },
+    {
+      "Date (YYYY-MM-DD)": "1974-07-12",
+      "Event": "Congressional Budget Act Enacted",
+      "Description": "Established modern budget process, Budget Committees, CBO, and the 302(a)/302(b) framework",
+      "Category": "Historical Legislation",
+      "Status": "Historical"
+    },
+    {
+      "Date (YYYY-MM-DD)": "1981-01-01",
+      "Event": "Rep. Hal Rogers Enters Congress",
+      "Description": "Referenced as baseline: discretionary spending was ~46% of federal spending at this time",
+      "Category": "Historical Benchmark",
+      "Status": "Historical"
+    },
+    {
+      "Date (YYYY-MM-DD)": "2023-10-01",
+      "Event": "FY2023 Reference Year",
+      "Description": "FY23 data cited on page: mandatory = 72%, discretionary = 23% of federal spending",
+      "Category": "Data Reference",
+      "Status": "Historical"
+    },
+    {
+      "Date (YYYY-MM-DD)": "2025-01-03",
+      "Event": "119th Congress Convened",
+      "Description": "Current Congress; SFOPS subcommittee renamed to NSRP",
+      "Category": "Congress Start",
+      "Status": "Historical"
+    },
+    {
+      "Date (YYYY-MM-DD)": "2051-01-01",
+      "Event": "Interest Surpasses Defense (Projected)",
+      "Description": "Projections indicate interest payments on national debt will surpass defense spending by 2051",
+      "Category": "Fiscal Projection",
+      "Status": "Projected"
+    }
+  ],
+  "Appr_Fiscal_Landscape": [
+    {
+      "Fact_Category": "FY23 Mandatory Share",
+      "Statement": "Mandatory spending accounted for 72% of federal spending in FY23",
+      "Data_Point": "72%",
+      "Source_Context": "Committee page ΓÇö Mandatory vs. Discretionary section"
+    },
+    {
+      "Fact_Category": "FY23 Discretionary Share",
+      "Statement": "Discretionary spending comprised 23% of federal spending in FY23",
+      "Data_Point": "23%",
+      "Source_Context": "Committee page ΓÇö Mandatory vs. Discretionary section"
+    },
+    {
+      "Fact_Category": "Historical Discretionary (1981)",
+      "Statement": "Discretionary spending is nearly half of what it was as a percentage of federal spending when Rep. Hal Rogers started in Congress (1981)",
+      "Data_Point": "~46% ΓåÆ 23% (approximately halved)",
+      "Source_Context": "Committee page ΓÇö Evolving Fiscal Landscape section"
+    },
+    {
+      "Fact_Category": "Defense Share of Discretionary",
+      "Statement": "The Defense Subcommittee manages about half of the discretionary budget",
+      "Data_Point": "~50% of discretionary",
+      "Source_Context": "Committee page ΓÇö Subcommittees section"
+    },
+    {
+      "Fact_Category": "Interest vs. Defense Projection",
+      "Statement": "Interest payments on the national debt are projected to surpass defense spending by 2051",
+      "Data_Point": "Crossover year: 2051",
+      "Source_Context": "Committee page ΓÇö Evolving Fiscal Landscape section"
+    },
+    {
+      "Fact_Category": "Mandatory Growth Trend",
+      "Statement": "Growth in mandatory spending has reduced the proportion of the budget under the Appropriations Committee's direct control",
+      "Data_Point": "Continuous long-term trend",
+      "Source_Context": "Committee page ΓÇö Evolving Fiscal Landscape section"
+    },
+    {
+      "Fact_Category": "Committee Position on Mandatory",
+      "Statement": "Mandatory programs consume an ever-increasing percentage of national resources; larger debate and education is needed",
+      "Data_Point": "Policy concern ΓÇö not a data point",
+      "Source_Context": "Committee page ΓÇö concluding paragraph"
+    },
+    {
+      "Fact_Category": "Generational Warning",
+      "Statement": "Failing to reform unchecked mandatory spending will leave future generations in a grave situation",
+      "Data_Point": "Stated concern",
+      "Source_Context": "Committee page ΓÇö concluding paragraph"
+    }
+  ],
+  "Appr_Committee_Links": [
+    {
+      "Resource": "Appropriations 101 (source page)",
+      "URL": "https://appropriations.house.gov/about/appropriations-committee-authority-process-and-impact",
+      "Category": "About",
+      "Notes": "This dashboard's source"
+    },
+    {
+      "Resource": "Committee Home",
+      "URL": "https://appropriations.house.gov/",
+      "Category": "About",
+      "Notes": "Main page"
+    },
+    {
+      "Resource": "Chairman Tom Cole",
+      "URL": "https://appropriations.house.gov/about/chairman-tom-cole",
+      "Category": "About",
+      "Notes": "Current chairman bio"
+    },
+    {
+      "Resource": "Committee Membership",
+      "URL": "https://appropriations.house.gov/about/membership",
+      "Category": "About",
+      "Notes": "Full member list"
+    },
+    {
+      "Resource": "Subcommittee Rosters",
+      "URL": "https://appropriations.house.gov/about/membership/subcommittee-rosters",
+      "Category": "About",
+      "Notes": "All 12 subcommittee rosters"
+    },
+    {
+      "Resource": "Committee Jurisdictions (PDF)",
+      "URL": "https://appropriations.house.gov/sites/evo-subsites/republicans-appropriations.house.gov/files/evo-media-document/119-jurisdiction.pdf",
+      "Category": "About",
+      "Notes": "119th Congress jurisdiction document"
+    },
+    {
+      "Resource": "Committee Rules (PDF)",
+      "URL": "https://appropriations.house.gov/sites/evo-subsites/republicans-appropriations.house.gov/files/evo-media-document/119th-rules.pdf",
+      "Category": "About",
+      "Notes": "119th Congress committee rules"
+    },
+    {
+      "Resource": "FY27 Member Request Guidance",
+      "URL": "https://appropriations.house.gov/fy27-member-requests",
+      "Category": "Member Requests",
+      "Notes": "Current fiscal year guidance for Member funding requests"
+    },
+    {
+      "Resource": "FY27 Guidance Overview",
+      "URL": "https://appropriations.house.gov/fy27-member-requests/fy27-guidance-overview",
+      "Category": "Member Requests",
+      "Notes": "Detailed overview of FY27 guidance"
+    },
+    {
+      "Resource": "Hearings Schedule",
+      "URL": "https://appropriations.house.gov/schedule/hearings",
+      "Category": "Schedule",
+      "Notes": "Upcoming and past hearings"
+    },
+    {
+      "Resource": "Markups Schedule",
+      "URL": "https://appropriations.house.gov/schedule/markups",
+      "Category": "Schedule",
+      "Notes": "Upcoming and past markups"
+    },
+    {
+      "Resource": "Live Stream (YouTube)",
+      "URL": "https://www.youtube.com/channel/UCMaSlF09S0fpoRshS2t_7XA",
+      "Category": "Schedule",
+      "Notes": "Committee YouTube channel for live hearings/markups"
+    },
+    {
+      "Resource": "Enacted Legislation ΓÇö FY2026",
+      "URL": "https://appropriations.house.gov/committee-activity/enacted-legislation/fiscal-year-2026-enacted-legislation",
+      "Category": "Legislation"
+    },
+    {
+      "Resource": "Enacted Legislation ΓÇö FY2025",
+      "URL": "https://appropriations.house.gov/committee-activity/enacted-legislation/fiscal-year-2025-enacted-legislation",
+      "Category": "Legislation"
+    },
+    {
+      "Resource": "Enacted Legislation ΓÇö FY2024",
+      "URL": "https://appropriations.house.gov/committee-activity/enacted-legislation/fiscal-year-2024-enacted-legislation",
+      "Category": "Legislation"
+    },
+    {
+      "Resource": "Legislation by Subcommittee",
+      "URL": "https://appropriations.house.gov/committee-activity/legislation-subcommittee",
+      "Category": "Legislation",
+      "Notes": "Index by subcommittee"
+    },
+    {
+      "Resource": "Amendment Tracker",
+      "URL": "https://appropriations.house.gov/committee-activity/amendment-tracker",
+      "Category": "Legislation",
+      "Notes": "Track floor amendments"
+    },
+    {
+      "Resource": "Press Releases",
+      "URL": "https://appropriations.house.gov/news/press-releases",
+      "Category": "News"
+    },
+    {
+      "Resource": "Contact",
+      "URL": "https://appropriations.house.gov/about/offices/contact",
+      "Category": "About"
+    },
+    {
+      "Resource": "Minority (Democratic) Website",
+      "URL": "https://democrats-appropriations.house.gov/",
+      "Category": "About",
+      "Notes": "Ranking Member's site"
+    },
+    {
+      "Resource": "Internships",
+      "URL": "https://appropriations.house.gov/internships",
+      "Category": "About",
+      "Notes": "Committee internship program"
+    }
+  ]
+}
