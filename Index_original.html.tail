@@ -1,0 +1,31 @@
+  <div id="IndustryOccupationsTab" class="tabcontent">
+    <div class="dash-header">
+      <h3 style="font-size:24px; color:#002D62; margin-bottom:8px;">Industry Occupations</h3>
+      <p class="dash-subtitle">Analysis of the workforce, top occupations, and earnings in the aggregates industry.</p>
+    </div>
+
+    <!-- Industry Occupations -->
+    <section id="industryOccupationsSection" style="margin-top:18px;">
+      <h3 style="margin:0 0 8px 0;">Occupations & Earnings</h3>
+      <div id="occupationsRow" style="display:flex; gap:16px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:300px;">
+          <h4>Top 10 Occupations</h4>
+          <div id="top_occupations_pie" style="height:320px;"></div>
+        </div>
+        <div style="flex:1; min-width:300px;">
+          <h4>Entry Education Level</h4>
+          <div id="entry_education_pie" style="height:320px;"></div>
+        </div>
+        <div style="flex:1; min-width:360px;">
+          <h4>Median Hourly Earnings (2023)</h4>
+          <div id="median_wage_chart" style="height:320px;"></div>
+          <div style="font-size:13px; color:#555; margin-top:6px;">
+            Average earnings per job in the aggregates industry were <b>$87,416</b> in 2023,
+            nearly 20% above the national average earnings of <b>$73,700</b>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </body>
+</html>

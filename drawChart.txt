@@ -1,0 +1,111 @@
+﻿
+      }
+  
+      // Set to true only after the foreground version works
+      const USE_OVERLAY_TOTAL = false;
+  
+>     function drawChart(dataArray, metric, gdpMapOrRows) {
+        const fgDiv = document.getElementById('chart_fg');
+        const bgDiv = document.getElementById('chart_total_bg');
+  
+        if (bgDiv) { bgDiv.style.zIndex = 1; bgDiv.style.display = 'none'; bgDiv.innerHTML = ''; }
+        if (fgDiv) { fgDiv.style.zIndex = 2; fgDiv.innerHTML = ''; }
+  
+        // ---- normalize inputs ----
+        const clean = (Array.isArray(dataArray) ? dataArray : [])
+          .filter(r => r && r.year != null && r.commodity != null)
+          .map(r => ({
+            year: Number(String(r.year).replace(/\D/g, '')),
+            key: canonCommodity(r.commodity),
+            val: parseSafeNumber(r.value)
+          }))
+          .filter(r => Number.isFinite(r.year) && Number.isFinite(r.val));
+  
+        if (!clean.length) { showNoData('chart_fg', 'No valid data found.'); return; }
+  
+        // GDP can arrive as a map {year:number -> value} or as array of rows
+        const gdpMap = {};
+        if (Array.isArray(gdpMapOrRows)) {
+          gdpMapOrRows.forEach(r => {
+            const y = Number(r.Year ?? r.year);
+            const v = Number(r.Billions_USD ?? r.billions_usd ?? r.value);
+            if (Number.isFinite(y) && Number.isFinite(v)) gdpMap[y] = v;
+          });
+        } else if (gdpMapOrRows && typeof gdpMapOrRows === 'object') {
+          Object.keys(gdpMapOrRows).forEach(k => {
+            const y = Number(k), v = Number(gdpMapOrRows[k]);
+            if (Number.isFinite(y) && Number.isFinite(v)) gdpMap[y] = v;
+          });
+        }
+  
+        const years = [...new Set(clean.map(r => r.year))].sort((a, b) => a - b);
+        const sum = (y, k) => clean.reduce((s, r) => (r.year === y && r.key === k) ? s + r.val : s, 0);
+  
+        const rows = years.map(y => {
+          const sand = sum(y, 'sand_gravel');
+          const stone = sum(y, 'crushed_stone');
+          const total = sand + stone;
+          const gdp = gdpMap[y] ?? null; // null keeps gaps for pre-1997
+          return [String(y), sand, stone, total, gdp];
+        });
+  
+        // ---------- BACKGROUND: Total ----------
+        const bgTable = new google.visualization.DataTable();
+        bgTable.addColumn('string', 'Year');
+        bgTable.addColumn('number', 'Total');
+        bgTable.addColumn({ type: 'string', role: 'style' });
+        bgTable.addRows(rows.map(r => [
+          r[0], r[3], 'color: #FFB74D; opacity: 0.38; stroke-width: 0;'
+        ]));
+  
+        let yLabel = metric;
+        if (metric === 'Production') yLabel += ' (Million tons)';
+        if (metric === 'Total Value') yLabel += ' (Million $)';
+        if (metric === 'Unit Value') yLabel += ' ($/ton)';
+  
+        const allVals = [];
+        rows.forEach(r => { allVals.push(r[1], r[2]); if (metric !== 'Unit Value') allVals.push(r[3]); });
+        const yMax = Math.max(0, ...allVals);
+        const viewMax = yMax > 0 ? yMax * 1.10 : 1;
+  
+        const showEvery = Math.max(1, Math.ceil(years.length / 12));
+        const xTicks = years.filter((_, i) => i % showEvery === 0).map(String);
+  
+        const chartArea = { left: 75, top: 20, right: 60, bottom: 60, backgroundColor: 'transparent' }; // extra right 
+for GDP axis
+        const MATCHED_GROUP_WIDTH = '78%';
+  
+        const bgOptions = {
+          legend: 'none',
+          bar: { groupWidth: MATCHED_GROUP_WIDTH },
+          isStacked: false,
+          chartArea,
+          backgroundColor: 'transparent',
+          hAxis: { textPosition: 'none', baselineColor: 'transparent', gridlines: { color: 'transparent' } },
+          vAxis: { title: '', textPosition: 'none', viewWindow: { min: 0, max: viewMax }, baselineColor: 
+'transparent', gridlines: { color: 'transparent' } },
+          enableInteractivity: false
+        };
+  
+        // ---------- FOREGROUND: S&G + Stone (bars) + GDP (line) ----------
+        const fgOptions = {
+          legend: 'none', // custom legend below
+          seriesType: 'bars',
+          series: {
+            0: { type: 'bars', targetAxisIndex: 0, color: '#6699FF' }, // S&G
+            1: { type: 'bars', targetAxisIndex: 0, color: '#FF6666' }, // Stone
+            2: { type: 'line', targetAxisIndex: 1, lineWidth: 2, pointSize: 3, color: '#2E7D32' } // GDP
+          },
+          vAxes: {
+            0: { title: yLabel, viewWindow: { min: 0, max: viewMax } },     // left axis (bars)
+            1: {
+              title: 'State GDP (Billions $)',
+              viewWindow: { min: 0 },
+              gridlines: { color: 'transparent' },                    // hide GDP gridlines
+              minorGridlines: { color: 'transparent' },
+              baselineColor: 'transparent',
+              textStyle: { color: '#2E7D32' }
+            }
+          },
+
+

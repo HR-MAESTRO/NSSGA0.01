@@ -1,0 +1,112 @@
+﻿
+          chip('#FF6666', 'Crushed Stone') + ' ' +
+          (metric === 'Unit Value' ? '' : chip('#FFB74D', 'Total')) + ' ' +
+          chip('#2e7d32', 'US GDP');
+      }
+  
+>     function drawNationalTopChart(natRows, metric, gdpRows) {
+        const fgDiv = document.getElementById('nat_fg');
+        const bgDiv = document.getElementById('nat_bg');
+        if (bgDiv) { bgDiv.style.display = 'none'; bgDiv.innerHTML = ''; }
+        if (fgDiv) { fgDiv.innerHTML = ''; }
+  
+        // --- normalize rows (same as state draw) ---
+        const parseSafeNumber = v => {
+          if (v === undefined || v === null) return 0;
+          if (typeof v === "number" && isFinite(v)) return v;
+          const num = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+          return isNaN(num) ? 0 : num;
+        };
+        const canonCommodity = s => {
+          s = String(s || '').toLowerCase();
+          if (s.includes('sand')) return 'sand_gravel';
+          if (s.includes('stone')) return 'crushed_stone';
+          return s;
+        };
+  
+        const clean = (Array.isArray(natRows) ? natRows : [])
+          .map(r => ({ year: Number(r.year), key: canonCommodity(r.commodity), val: parseSafeNumber(r.value) }))
+          .filter(r => Number.isFinite(r.year) && Number.isFinite(r.val));
+  
+        if (!clean.length) { fgDiv.innerHTML = '<div class="small-note">No US data.</div>'; return; }
+  
+        const years = [...new Set(clean.map(r => r.year))].sort((a, b) => a - b);
+        const sum = (y, k) => clean.reduce((s, r) => (r.year === y && r.key === k) ? (s + r.val) : s, 0);
+  
+        const rows = years.map(y => {
+          const s = sum(y, 'sand_gravel');
+          const t = sum(y, 'crushed_stone');
+          return [String(y), s, t, s + t];
+        });
+  
+        // --- US GDP (right axis) ---
+        const gdpMap = new Map((gdpRows || []).map(r => [Number(r.year), Number(r.gdp)]));
+        const gdpSeries = years.map(y => gdpMap.get(y) ?? null);
+  
+        // FG (Combo) includes bars + line
+        const fgTable = new google.visualization.DataTable();
+        fgTable.addColumn('string', 'Year');
+        fgTable.addColumn('number', 'Sand & Gravel');
+        fgTable.addColumn('number', 'Crushed Stone');
+        fgTable.addColumn('number', 'US GDP'); // right axis line
+        rows.forEach((r, idx) => fgTable.addRow([r[0], r[1], r[2], gdpSeries[idx]]));
+  
+        // Background total (faint)
+        const bgTable = new google.visualization.DataTable();
+        bgTable.addColumn('string', 'Year');
+        bgTable.addColumn('number', 'Total');
+        bgTable.addColumn({ type: 'string', role: 'style' });
+        rows.forEach(r => bgTable.addRow([r[0], r[3], 'color:#FFB74D;opacity:0.35;stroke-width:0;']));
+  
+        let yLabel = metric;
+        if (metric === 'Production') yLabel += ' (Million tons)';
+        if (metric === 'Total Value') yLabel += ' (Million $)';
+        if (metric === 'Unit Value') yLabel += ' ($/ton)';
+  
+        const allVals = [];
+        rows.forEach(r => { allVals.push(r[1], r[2]); if (metric !== 'Unit Value') allVals.push(r[3]); });
+        const yMax = Math.max(0, ...allVals);
+        const viewMax = yMax > 0 ? yMax * 1.10 : 1;
+  
+        // ticks density
+        const showEvery = Math.max(1, Math.ceil(years.length / 12));
+        const xTicks = years.filter((_, i) => i % showEvery === 0).map(String);
+  
+        // give extra space for both y-axes
+        const chartArea = (window.innerWidth < 800)
+          ? { left: 65, top: 20, right: 80, bottom: 60, backgroundColor: 'transparent' }
+          : { left: 80, top: 20, right: 95, bottom: 60, backgroundColor: 'transparent' };
+  
+        // draw background total (only for Production/Total Value)
+        if (metric !== 'Unit Value') {
+          const bgOptions = {
+            legend: 'none',
+            bar: { groupWidth: '78%' },
+            chartArea, backgroundColor: 'transparent',
+            hAxis: { textPosition: 'none', baselineColor: 'transparent', gridlines: { color: 'transparent' } },
+            vAxis: { title: '', textPosition: 'none', viewWindow: { min: 0, max: viewMax }, baselineColor: 
+'transparent', gridlines: { color: 'transparent' } },
+            enableInteractivity: false
+          };
+          bgDiv.style.display = 'block';
+          new google.visualization.ColumnChart(bgDiv).draw(bgTable, bgOptions);
+        }
+  
+        // foreground combo (bars + GDP line with right axis, GDP gridlines hidden)
+        const fgOptions = {
+          legend: 'none',
+          chartArea, backgroundColor: 'transparent',
+          hAxis: { title: 'Year', ticks: xTicks, slantedText: false, maxAlternation: 1, showTextEvery: showEvery },
+          vAxes: {
+            0: { title: yLabel, viewWindow: { min: 0, max: viewMax } },
+            1: { title: 'US GDP (Billions $)', gridlines: { color: 'transparent' }, minorGridlines: { color: 
+'transparent' } }
+          },
+          series: {
+            0: { type: 'bars', targetAxisIndex: 0, color: '#6699FF', visibleInLegend: true },
+            1: { type: 'bars', targetAxisIndex: 0, color: '#FF6666', visibleInLegend: true },
+            2: { type: 'line', targetAxisIndex: 1, color: '#2e7d32', lineWidth: 2, pointSize: 3, visibleInLegend: true 
+}
+          },
+
+
